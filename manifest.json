@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "Vimeo Video Downloader",
+  "description": "Download direct Vimeo video files that are already exposed for videos you own or are authorized to download.",
+  "version": "0.1.0",
+  "permissions": [
+    "downloads",
+    "tabs",
+    "webNavigation"
+  ],
+  "host_permissions": [
+    "https://vimeo.com/*",
+    "https://*.vimeo.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Vimeo Video Downloader",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://vimeo.com/*",
+        "https://*.vimeo.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ]
+}

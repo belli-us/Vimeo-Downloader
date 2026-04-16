@@ -1,0 +1,185 @@
+:root {
+  color-scheme: light;
+  --ink: #102235;
+  --muted: #5d6e7c;
+  --line: rgba(16, 34, 53, 0.12);
+  --paper: rgba(255, 252, 247, 0.92);
+  --wash: linear-gradient(155deg, #fff5de 0%, #ffd9bc 48%, #f0f8ff 100%);
+  --accent: #d95f39;
+  --accent-deep: #8f3115;
+  --success: #1d7a53;
+  --danger: #a62f2f;
+  --shadow: 0 18px 50px rgba(16, 34, 53, 0.16);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  width: 380px;
+  margin: 0;
+  padding: 0;
+  font-family: "Avenir Next", "Trebuchet MS", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top right, rgba(255, 255, 255, 0.75), transparent 38%),
+    var(--wash);
+}
+
+.shell {
+  min-height: 100vh;
+  padding: 18px;
+}
+
+.hero {
+  margin-bottom: 14px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-deep);
+}
+
+h1 {
+  margin: 0;
+  font-size: 25px;
+  line-height: 1.08;
+}
+
+.subtitle {
+  margin: 10px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.panel {
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 18px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(8px);
+}
+
+.status-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.status-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px rgba(217, 95, 57, 0.12);
+}
+
+.status-dot.success {
+  background: var(--success);
+  box-shadow: 0 0 0 4px rgba(29, 122, 83, 0.12);
+}
+
+.status-dot.error {
+  background: var(--danger);
+  box-shadow: 0 0 0 4px rgba(166, 47, 47, 0.12);
+}
+
+.status-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.downloads {
+  display: grid;
+  gap: 12px;
+}
+
+.download-card {
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.72);
+  animation: rise 180ms ease-out;
+}
+
+.download-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.download-quality {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.download-meta {
+  margin: 8px 0 12px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.download-action {
+  width: 100%;
+  border: 0;
+  border-radius: 999px;
+  padding: 11px 14px;
+  font: inherit;
+  font-weight: 700;
+  color: #fffaf4;
+  background: linear-gradient(135deg, #dd6d43 0%, #bb4724 100%);
+  cursor: pointer;
+  transition: transform 120ms ease, box-shadow 120ms ease, opacity 120ms ease;
+}
+
+.download-action:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px rgba(191, 78, 39, 0.25);
+}
+
+.download-action:disabled {
+  cursor: wait;
+  opacity: 0.75;
+  transform: none;
+  box-shadow: none;
+}
+
+.empty-state {
+  padding: 14px;
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.42);
+}
+
+.footer {
+  margin-top: 14px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: rgba(16, 34, 53, 0.75);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

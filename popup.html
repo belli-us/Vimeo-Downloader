@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Vimeo Video Downloader</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <p class="eyebrow">Chrome Extension</p>
+        <h1 id="video-title">Vimeo Video Downloader</h1>
+        <p class="subtitle" id="subtitle">
+          Looking for direct video files Vimeo already exposes on this page.
+        </p>
+      </section>
+
+      <section class="panel">
+        <div class="status-row">
+          <span class="status-dot" id="status-dot"></span>
+          <p class="status-text" id="status-text">Waiting for a Vimeo page.</p>
+        </div>
+
+        <div class="downloads" id="downloads"></div>
+      </section>
+
+      <footer class="footer">
+        Only use this for videos you own or are authorized to download. Stream-only and DRM-protected videos are intentionally not reconstructed here.
+      </footer>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
